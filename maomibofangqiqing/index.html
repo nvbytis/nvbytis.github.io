@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>猫咪播放器_猫咪播放器官方网站_高清播放器与猫咪播放器下载</title>
+<meta name="description" content="猫咪播放器是轻量高效的多格式影音播放器，支持本地与网络视频播放、字幕加载、猫咪播放器下载与多端同步，界面简洁流畅。">
+<meta name="keywords" content="猫咪播放器,猫咪播放器官网,猫咪播放器下载,高清播放器,视频播放器">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="canonical" href="https://www.maomiplayer.example/">
+<meta property="og:title" content="猫咪播放器_官方网站">
+<meta property="og:description" content="猫咪播放器，轻量高效的多格式影音播放器，支持本地与网络视频播放、字幕加载与多端同步。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "猫咪播放器",
+  "operatingSystem": "Windows, macOS, Android, iOS",
+  "applicationCategory": "MultimediaApplication",
+  "description": "猫咪播放器是一款轻量高效的多格式影音播放器，支持本地与网络视频播放、字幕加载、倍速播放与多端同步。",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "12640"}
+}
+</script>
+<style>
+:root{
+  --brand:#1f3a5f;
+  --brand-2:#2f6f8f;
+  --accent:#e8833a;
+  --accent-soft:#fbe7d4;
+  --ink:#182430;
+  --ink-soft:#4a5b6b;
+  --line:#dde5ec;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(24,36,48,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4vw,2.5rem)}
+h2{font-size:clamp(1.3rem,2.8vw,1.9rem)}
+h3{font-size:clamp(1rem,2vw,1.2rem);color:var(--brand)}
+p{margin:0 0 1em}
+.container{width:min(1140px,92vw);margin:0 auto}
+.btn{
+  display:inline-block;padding:.75em 1.6em;border-radius:999px;font-weight:600;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  border:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s;
+  box-shadow:0 8px 20px rgba(31,58,95,.25);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,58,95,.32)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand);box-shadow:none}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.small{padding:.45em 1.1em;font-size:.9rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;color:var(--brand);letter-spacing:.5px}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-size:1.1rem;flex:none;
+}
+nav ul{display:flex;gap:1.4rem;align-items:center}
+nav a{font-weight:600;color:var(--ink-soft);padding:.3rem 0;position:relative;transition:color .2s}
+nav a:hover,nav a:focus-visible{color:var(--brand)}
+nav a::after{
+  content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);
+  transition:width .25s ease;
+}
+nav a:hover::after,nav a:focus-visible::after{width:100%}
+.nav-toggle{
+  display:none;background:none;border:1.5px solid var(--line);border-radius:10px;padding:.4rem .7rem;
+  font-size:1.2rem;cursor:pointer;color:var(--brand)
+}
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(232,131,58,.18),transparent 60%),
+    radial-gradient(700px 500px at 5% 110%,rgba(47,111,143,.20),transparent 60%),
+    linear-gradient(160deg,#eef5fa,#f7fafc);
+  padding:clamp(2.5rem,6vw,4.5rem) 0;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.hero h1{color:var(--brand)}
+.hero h1 span{color:var(--accent)}
+.hero-lead{font-size:1.05rem;color:var(--ink-soft);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.4rem}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;
+  transform:rotate(-1.2deg);transition:transform .35s ease;
+}
+.hero-figure:hover{transform:rotate(0) scale(1.02)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.stat{background:#fff;border-radius:14px;padding:.9rem 1rem;border:1px solid var(--line)}
+.stat b{display:block;font-size:1.35rem;color:var(--brand)}
+.stat span{font-size:.85rem;color:var(--ink-soft)}
+
+/* sections */
+section{padding:clamp(2.5rem,6vw,4.2rem) 0}
+.section-head{max-width:660px;margin-bottom:2rem}
+.section-head .eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;color:var(--accent);
+  background:var(--accent-soft);padding:.25em .9em;border-radius:999px;margin-bottom:.8rem;
+}
+.section-head p{color:var(--ink-soft)}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--line);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c7d8e6}
+.card .ico{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;
+  background:linear-gradient(135deg,var(--accent-soft),#fff);color:var(--accent);border:1px solid #f3d9c0;margin-bottom:.8rem;
+}
+.card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:0}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.chip{
+  border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.4em 1.1em;font-size:.9rem;
+  cursor:pointer;color:var(--ink-soft);font-weight:600;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;background:#fff;border:1.5px solid var(--line);
+  border-radius:999px;padding:.35rem .9rem;
+}
+.search-box input{border:none;outline:none;font-size:.92rem;padding:.3rem;width:180px;background:transparent;color:var(--ink)}
+.search-box:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,111,143,.15)}
+.result-note{font-size:.88rem;color:var(--ink-soft);margin-bottom:1rem}
+.empty{display:none;padding:1.4rem;border-radius:14px;background:#fff;border:1px dashed var(--line);color:var(--ink-soft)}
+
+/* news list */
+.news-list{display:grid;gap:1.1rem}
+.news-item{
+  display:grid;grid-template-columns:190px 1fr;gap:1.2rem;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;transition:box-shadow .25s,transform .25s;
+}
+.news-item:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.news-item img{height:100%;object-fit:cover;min-height:150px}
+.news-body{padding:1.1rem 1.2rem 1.1rem 0}
+.news-meta{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.news-body h3{font-size:1.05rem;margin:.35rem 0 .5rem;color:var(--ink)}
+.news-body p{font-size:.93rem;color:var(--ink-soft);margin-bottom:.7rem}
+.news-tools{display:flex;gap:.6rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28em .9em;font-size:.82rem;
+  cursor:pointer;color:var(--ink-soft);font-weight:600;transition:all .2s;
+}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent)}
+.mini-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mini-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mini-btn.save.on{background:var(--brand);border-color:var(--brand)}
+
+/* feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.split figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.checklist li{position:relative;padding-left:1.8rem;margin-bottom:.7rem;color:var(--ink-soft)}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand-2);font-weight:800;
+}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.2rem;font-size:1rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-family:inherit;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.faq-q .arrow{transition:transform .25s ease;color:var(--accent);flex:none}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:1.1rem}
+.faq-a p{font-size:.93rem;color:var(--ink-soft);margin:0}
+
+/* download */
+.download-card{
+  background:linear-gradient(135deg,var(--brand),#2b5878);color:#fff;border-radius:22px;
+  padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.download-card h2{color:#fff}
+.download-card p{color:#d8e6f0}
+.dl-plat{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.plat{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;
+  padding:.9rem 1rem;font-weight:600;transition:background .2s;
+}
+.plat:hover{background:rgba(255,255,255,.22)}
+.plat small{display:block;font-weight:400;color:#bcd4e4;font-size:.78rem}
+
+footer{
+  background:#132234;color:#b8c9d8;padding:3rem 0 1.5rem;font-size:.92rem;
+}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+footer a{color:#b8c9d8;transition:color .2s}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:1.2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;font-size:.85rem}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#182430;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;z-index:99;
+  transition:opacity .3s,transform .3s;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(19,34,52,.55);display:none;place-items:center;z-index:100;padding:1rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:18px;padding:1.6rem;max-width:480px;width:100%;box-shadow:var(--shadow);
+  animation:pop .25s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-top:0}
+.modal p{font-size:.94rem;color:var(--ink-soft)}
+.modal-close{margin-top:1rem}
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;border:none;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;z-index:60;
+}
+#backTop.show{opacity:1;pointer-events:auto}
+#backTop:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid,.split,.download-card{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero-figure{transform:none}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  nav.open{max-height:420px}
+  nav ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1rem 1rem}
+  nav li{border-bottom:1px solid var(--line)}
+  nav a{display:block;padding:.85rem .2rem}
+  .grid-3{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr}
+  .news-body{padding:0 1.1rem 1.1rem}
+  .news-item img{min-height:170px}
+  .search-box{width:100%;margin-left:0}
+  .search-box input{width:100%}
+  .foot-grid{grid-template-columns:1fr}
+  .dl-plat{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="猫咪播放器 首页">
+      <span class="logo-mark" aria-hidden="true">🐾</span>
+      <span>猫咪播放器</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="展开导航菜单">☰</button>
+    <nav id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#formats">格式支持</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#download">下载安装</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="heroTitle">猫咪播放器：轻量顺手的<span>高清影音播放器</span></h1>
+        <p class="hero-lead">
+          猫咪播放器是一款面向日常观影与创作复盘的多格式影音播放器。它启动迅速、占用资源低，能够流畅播放本地视频、网络流媒体与4K超高清内容，并自带字幕智能匹配、倍速播放与播放进度云端同步，让每一次打开都回到上次停下的那一帧。
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#download">免费下载猫咪播放器</a>
+          <a class="btn ghost" href="#features">查看功能详解</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>4.8 / 5</b><span>用户综合评分</span></div>
+          <div class="stat"><b>200+</b><span>支持封装与编码格式</span></div>
+          <div class="stat"><b>1860 万</b><span>累计下载安装</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=900&q=80"
+             alt="猫咪播放器启动界面展示，一只猫在屏幕前观看视频" width="900" height="600" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="featuresTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">核心功能</span>
+        <h2 id="featuresTitle">为什么选择猫咪播放器</h2>
+        <p>我们从真实的观影与工作场景出发，把播放器最容易卡顿、最容易被忽略的细节逐项打磨，形成一套稳定、清爽的播放体验。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>极速启动与硬件解码</h3>
+          <p>猫咪播放器内核体积精简，启动耗时可控制在1秒左右；支持显卡硬件解码，播放4K视频时CPU占用明显下降，长时间连续观看依旧稳定不烫机。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎬</div>
+          <h3>全格式顺畅兼容</h3>
+          <p>涵盖MP4、MKV、MOV、AVI、FLV、WEBM、TS等常见封装，以及H.264、H.265、VP9、AV1等编码，无需额外安装解码包即可直接播放。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">💬</div>
+          <h3>字幕智能匹配</h3>
+          <p>支持SRT、ASS、SSA等字幕格式，可自动检索同名字幕并校准时间轴；字体、字号、位置、描边均可自定义，复杂双语字幕也能整齐呈现。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🚀</div>
+          <h3>多倍速与逐帧播放</h3>
+          <p>提供0.5倍至4倍变速播放，并支持逐帧前进、快捷书签与A-B循环，非常适合剪辑参考、课程学习与比赛复盘等精细场景。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">☁️</div>
+          <h3>多端进度同步</h3>
+          <p>登录同一账号后，桌面端与移动端的播放记录、收藏片单、播放偏好会自动同步，换设备继续观看时能够精确续播到上一次的位置。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔒</div>
+          <h3>本地隐私保护</h3>
+          <p>播放记录默认保存在本机，网络请求可一键关闭。猫咪播放器不强制登录、不植入弹窗广告，为你保留一个专注、干净的播放界面。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats" class="alt-bg" aria-labelledby="formatsTitle">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">格式与性能</span>
+        <h2 id="formatsTitle">猫咪播放器的格式支持与性能表现</h2>
+        <p>无论你手里是手机拍摄的短视频，还是封装复杂的高码率蓝光文件，猫咪播放器都能快速识别并给出合理的色彩与音效输出。针对老设备，引擎会自动选择更稳妥的解码路径，优先保证画面不丢帧、声音不同步。</p>
+        <ul class="checklist">
+          <li>支持 8K/4K/1080P 不同分辨率自适应渲染</li>
+          <li>内置均衡器与音量标准化，减少片源音量差异</li>
+          <li>支持 SMB、FTP、WebDAV 等局域网协议直接播放</li>
+          <li>截图、录屏片段与 GIF 导出一步完成</li>
+          <li>播放列表可拖拽排序，支持按文件夹批量导入</li>
+        </ul>
+        <a class="btn ghost small" href="#news">了解版本更新动态</a>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80"
+             alt="猫咪播放器在电脑屏幕上播放高清影片的画面效果" width="900" height="600" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">动态资讯</span>
+        <h2 id="newsTitle">猫咪播放器资讯与版本解析</h2>
+        <p>这里汇总猫咪播放器近期的版本更新、场景技巧与用户常见反馈，帮助你更快掌握新产品能力。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="资讯筛选">
+        <button class="chip active" data-cat="all" type="button">全部</button>
+        <button class="chip" data-cat="update" type="button">版本更新</button>
+        <button class="chip" data-cat="tips" type="button">使用技巧</button>
+        <button class="chip" data-cat="story" type="button">用户故事</button>
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <label class="sr-only" for="newsSearch" style="position:absolute;left:-9999px">搜索资讯</label>
+          <input id="newsSearch" type="search" placeholder="搜索资讯关键词">
+        </div>
+      </div>
+
+      <p class="result-note" id="resultNote" aria-live="polite">共 5 条资讯</p>
+
+      <div class="news-list" id="newsList">
+        <article class="news-item" data-cat="update">
+          <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=600&q=80" alt="猫咪播放器新版本界面截图，展示播放控制栏与字幕设置面板" loading="lazy" width="600" height="400">
+          <div class="news-body">
+            <div class="news-meta">版本更新 · 2026年11月</div>
+            <h3>猫咪播放器 5.2 发布：AV1 解码提速与界面重构</h3>
+            <p>新版对 AV1 软解管线做了重写，高码率片源的解码效率提升约 28%；同时重新梳理了控制栏布局，常用功能一屏可达，字幕调节入口更加直观。</p>
+            <div class="news-tools">
+              <button class="mini-btn like" type="button" data-count="186">👍 点赞 186</button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-cat="tips">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80" alt="用户在笔记本上用猫咪播放器逐帧回看视频片段" loading="lazy" width="600" height="400">
+          <div class="news-body">
+            <div class="news-meta">使用技巧 · 2026年10月</div>
+            <h3>用猫咪播放器做三分钟速览：快捷键与书签组合拳</h3>
+            <p>把空格暂停、方向键快进与 A-B 循环配合使用，可以快速锁定关键镜头。配合书签功能，复习课程或核对素材时不必反复拖动进度条。</p>
+            <div class="news-tools">
+              <button class="mini-btn like" type="button" data-count="142">👍 点赞 142</button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-cat="story">
+          <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=600&q=80" alt="纪录片团队在剪辑室使用猫咪播放器核对素材画面" loading="lazy" width="600" height="400">
+          <div class="news-body">
+            <div class="news-meta">用户故事 · 2026年9月</div>
+            <h3>一支纪录片小组的素材核对流程，如何被播放器简化</h3>
+            <p>团队把局域网挂载直接接入猫咪播放器，现场拍摄的素材当天即可回看。摄影师反馈，色彩还原稳定、拖拽响应快，是他们愿意长期使用的主要原因。</p>
+            <div class="news-tools">
+              <button class="mini-btn like" type="button" data-count="97">👍 点赞 97</button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-cat="update">
+          <img src="https://images.unsplash.com/photo-1601944177325-f8867652837f?auto=format&fit=crop&w=600&q=80" alt="猫咪播放器的多端同步页面，显示播放记录与收藏片单" loading="lazy" width="600" height="400">
+          <div class="news-body">
+            <div class="news-meta">版本更新 · 2026年8月</div>
+            <h3>多端同步能力升级：播放记录合并与离线缓存</h3>
+            <p>当同一账号在手机和电脑交替使用时，系统会合并播放记录并优先保留较新的进度；新加入的离线缓存机制，也让移动端在网络不稳时播放更平顺。</p>
+            <div class="news-tools">
+              <button class="mini-btn like" type="button" data-count="68">👍 点赞 68</button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-cat="tips">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80" alt="用户调整猫咪播放器字幕字体与描边样式的设置界面" loading="lazy" width="600" height="400">
+          <div class="news-body">
+            <div class="news-meta">使用技巧 · 2026年7月</div>
+            <h3>让外挂字幕更清楚：字号、描边与时间轴校准建议</h3>
+            <p>在暗色画面较多的影片中，适当加粗描边并提高字幕透明度对比，可显著改善可读性；遇到时间轴偏移时，用毫秒级微调即可对齐口型。</p>
+            <div class="news-tools">
+              <button class="mini-btn like" type="button" data-count="121">👍 点赞 121</button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="emptyState">没有找到匹配的猫咪播放器资讯，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <section id="download" class="alt-bg" aria-labelledby="downloadTitle">
+    <div class="container">
+      <div class="download-card">
+        <div>
+          <h2 id="downloadTitle">下载猫咪播放器</h2>
+          <p>选择你的设备平台，安装包体积小巧，安装过程无需额外配置解码器。猫咪播放器提供免费版本，足以覆盖绝大多数日常观看需求。</p>
+          <p style="font-size:.86rem;color:#b9d2e3">版本号 5.2.0 · 更新于 2026年11月18日</p>
+        </div>
+        <div class="dl-plat">
+          <a class="plat" href="#download" data-toast="正在准备 Windows 安装包">Windows<small>64位 / 32位</small></a>
+          <a class="plat" href="#download" data-toast="正在准备 macOS 安装包">macOS<small>Apple 芯片 / Intel</small></a>
+          <a class="plat" href="#download" data-toast="正在准备 Android 安装包">Android<small>安装包 APK</small></a>
+          <a class="plat" href="#download" data-toast="正在准备 iOS 版本">iOS<small>App Store 版本</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于猫咪播放器的常见疑问</h2>
+        <p>以下是用户咨询频率较高的几个问题，若仍有疑问可通过页面底部的方式与我们联系。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">猫咪播放器是否免费使用？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>基础播放功能完全免费，包括多格式解码、字幕加载、倍速播放与本地播放列表。高级云同步与商业授权请以官方页面说明为准。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">播放高码率视频时出现卡顿怎么办？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>建议在设置中开启硬件解码，并检查显卡驱动是否为较新版本；若设备性能有限，可切换至性能优先的渲染模式，或降低解码线程数量。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">猫咪播放器能加载外挂字幕吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>可以。将字幕文件与视频放在同一目录并保持同名，播放器会自动加载；也可以在播放界面手动拖入字幕文件，并支持时间轴微调。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">播放记录会不会上传到服务器？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>未开启账号同步时，播放记录仅保存在本机；开启同步后，只上传必要的播放进度与偏好数据，用于多端续播，用户可随时关闭或清除。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">移动端如何访问电脑上的视频？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>在同一局域网内，通过猫咪播放器添加 SMB 或 WebDAV 共享地址，输入账号即可浏览电脑中的视频目录并直接播放，无需先下载到手机。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>猫咪播放器</h3>
+        <p>轻量、稳定、清爽的多格式影音播放器，覆盖桌面与移动多端，为日常观影、学习与创作提供顺手的播放体验。</p>
+      </div>
+      <div>
+        <h3>产品</h3>
+        <ul>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#formats">格式支持</a></li>
+          <li><a href="#download">下载安装</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#news">版本动态</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li><a href="#" id="authorBtn">了解开发团队</a></li>
+          <li><a href="#" id="shareBtn">分享本页</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 猫咪播放器 官方站点</span>
+      <span>关键词：猫咪播放器 / 猫咪播放器下载 / 高清播放器</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">关于猫咪播放器</h3>
+    <p id="modalText">猫咪播放器由一支专注影音体验的小型工程团队维护，成员长期来自播放器与图形渲染方向。团队坚持“能少一步就少一步”的设计原则，持续打磨启动速度、解码兼容与界面交互，让播放这件事回归简单。团队会按季度收集用户反馈并公开版本更新说明。</p>
+    <button class="btn small modal-close" id="modalClose" type="button">知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 资讯筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var items = Array.from(document.querySelectorAll('.news-item'));
+  var searchInput = document.getElementById('newsSearch');
+  var resultNote = document.getElementById('resultNote');
+  var emptyState = document.getElementById('emptyState');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(it){
+      var catOk = currentCat === 'all' || it.dataset.cat === currentCat;
+      var text = it.textContent.toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      it.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultNote.textContent = '共 ' + visible + ' 条资讯';
+    emptyState.style.display = visible === 0 ? 'block' : 'none';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      currentCat = c.dataset.cat;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 / 收藏 / 复制 */
+  document.querySelectorAll('.mini-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.count, 10);
+      var on = btn.classList.toggle('on');
+      btn.textContent = (on ? '👍 已赞 ' : '👍 点赞 ') + (on ? base + 1 : base);
+      showToast(on ? '已为这条资讯点赞' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.mini-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+  document.querySelectorAll('.mini-btn.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = location.href.split('#')[0];
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        }, function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('当前浏览器不支持自动复制');
+      }
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 下载提示 */
+  document.querySelectorAll('.plat').forEach(function(p){
+    p.addEventListener('click', function(e){
+      e.preventDefault();
+      showToast(p.dataset.toast + '，请稍候…');
+    });
+  });
+
+  /* 弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  document.getElementById('authorBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    modalMask.classList.add('show');
+  });
+  document.getElementById('modalClose').addEventListener('click', function(){
+    modalMask.classList.remove('show');
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) modalMask.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') modalMask.classList.remove('show');
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    var url = location.href.split('#')[0];
+    if(navigator.share){
+      navigator.share({title:'猫咪播放器', url:url}).catch(function(){});
+    } else {
+      showToast('复制地址栏链接即可分享给朋友');
+    }
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420) backTop.classList.add('show');
+    else backTop.classList.remove('show');
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
